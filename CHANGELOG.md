@@ -1,3 +1,10 @@
+# [1.0.0-beta.4](https://github.com/eklus/cli/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cli:** apontar instalador e metadados para org eklus ([05f74b3](https://github.com/eklus/cli/commit/05f74b32e11120e92fca7f10af3e78450d27663a))
+
 # [1.0.0-beta.3](https://github.com/backforend/ralph-engine-installer/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-11-24)
 
 
