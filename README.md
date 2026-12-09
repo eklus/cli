@@ -67,11 +67,11 @@ Instale o `ralph-engine-cli` no seu host executando no terminal:
 export RALPH_DOWNLOAD_TOKEN="<PAT>"
 
 # 2. Baixe e execute o instalador
-curl -fsSL https://raw.githubusercontent.com/backforend/ralph-engine-installer/dev/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/eklus/cli/dev/install.sh | bash
 ```
 
 - `<PAT>` é o token de download do binário (repo privado
-  **`backforend/ralph-engine-releases`**), **fornecido pela Backforend** junto com
+  **`eklus/releases`**), **fornecido pela Backforend** junto com
   a sua `license.lic`.
 - O instalador lê o token da variável de ambiente `RALPH_DOWNLOAD_TOKEN` (ou, se
   ausente, do stdin) — nunca de argumentos da linha de comando, para não vazar em
@@ -190,5 +190,5 @@ Fale com a Backforend sobre avaliação e licenciamento comercial.
 
 ## Suporte
 
-- Documentação técnica: repositório privado `backforend/ralph-engine`.
+- Documentação técnica: repositório privado `eklus/engine`.
 - Contato: Backforend.

@@ -16,7 +16,7 @@ set -euo pipefail
 # --- Defaults (ADR-026 D4: beta enquanto o produto estiver em Beta) ---
 CHANNEL="beta"                      # --stable opta por master (latest)
 INSTALL_DIR="${HOME}/.local/bin"
-REPO="backforend/ralph-engine-releases"
+REPO="eklus/releases"
 API="https://api.github.com/repos/${REPO}"
 TOKEN="${RALPH_DOWNLOAD_TOKEN:-}"   # PAT GitHub Releases (repo privado)
 
@@ -24,7 +24,7 @@ usage() {
   cat <<'EOF'
 Uso: install.sh [opções]
 
-O token de download (PAT fine-grained, repo privado backforend/ralph-engine-releases)
+O token de download (PAT fine-grained, repo privado eklus/releases)
 é lido da env RALPH_DOWNLOAD_TOKEN ou, se ausente, do stdin — nunca do argv
 (evita vazar em ps/history).
 
