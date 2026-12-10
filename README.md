@@ -4,22 +4,22 @@ All rights reserved.
 PROPRIETARY AND CONFIDENTIAL.
 -->
 
-# ralph-engine — Instalador
+# eklus — Instalador
 
 **Desenvolvimento de software autônomo, com governança e FinOps embarcadas.**
 
-O **ralph-engine** é o motor de desenvolvimento AI-Driven da Backforend: um agente
+O **eklus** é o motor de desenvolvimento AI-Driven da Backforend: um agente
 de IA autônomo (**Ralph**) que transforma um PRD em código testado — escrevendo o
 teste antes do código (TDD), aplicando YAGNI e rollback automático — orquestrado
 por uma árvore de skills e um **AI Gateway** que roteia a inferência por custo/QI.
 
-Este repositório é o **instalador público** do `ralph-engine-cli`. É fino e **não
+Este repositório é o **instalador público** do `eklus-cli`. É fino e **não
 contém propriedade intelectual**: baixa o CLI oficial (privado, assinado) e o
 instala no seu host.
 
 ---
 
-## O que o ralph-engine entrega
+## O que o eklus entrega
 
 - **Agente autônomo (Ralph)** — implementa as stories de um PRD de ponta a ponta:
   escreve o teste (RED), implementa (GREEN), refatora e abre o PR aplicando
@@ -33,7 +33,7 @@ instala no seu host.
 - **RAG parametrizado (GraphRAG)** — um grafo unificado dos seus repositórios para
   o Impact Gate e o roteamento semântico do agente.
 - **Distribuição como serviço** — nada de clonar o motor: um CLI fino
-  (`ralph-engine-cli`) orquestra uma imagem OCI imutável e assinada (cosign), com
+  (`eklus-cli`) orquestra uma imagem OCI imutável e assinada (cosign), com
   licença offline (ed25519).
 
 ## Como funciona
@@ -60,7 +60,7 @@ O motor roda em **4 serviços** Docker orquestrados pelo CLI:
 
 ## Instalação
 
-Instale o `ralph-engine-cli` no seu host executando no terminal:
+Instale o `eklus-cli` no seu host executando no terminal:
 
 ```bash
 # 1. Exporte o token de download (fornecido pela Backforend)
@@ -88,23 +88,23 @@ curl -fsSL https://raw.githubusercontent.com/eklus/cli/dev/install.sh | bash
 
 ```bash
 # 1. Prepara a instância (docker-compose + .env + licença)
-ralph-engine-cli install --license /caminho/license.lic
+eklus-cli install --license /caminho/license.lic
 
 #    Preencha o .env gerado (master key + tokens dos provedores de IA).
 #    A Backforend fornece o seed de configuração declarativa.
 
 # 2. Sobe os 4 serviços (valida a licença offline)
-ralph-engine-cli up
+eklus-cli up
 
 # 3. Gera a topologia do seu projeto (auto-descoberta dos repos Git)
-ralph-engine-cli onboarding --auto
+eklus-cli onboarding --auto
 #    ... revise os arquivos *.onboarding e renomeie (remova o sufixo) ...
 
 # 4. Ativa o ecossistema (valida a topologia)
-ralph-engine-cli onboarding --activate
+eklus-cli onboarding --activate
 
 # 5. Roda o Ralph sobre o seu PRD
-ralph-engine-cli run ralph
+eklus-cli run ralph
 ```
 
 > O Ralph trabalha a partir de um PRD (`ia/tasks/prd-<feature>.md`). Escreva o
@@ -113,13 +113,13 @@ ralph-engine-cli run ralph
 
 ## Duas formas de trabalhar
 
-O `ralph-engine-cli` oferece dois modos de uso dentro do container `app`:
+O `eklus-cli` oferece dois modos de uso dentro do container `app`:
 
 **1. Interativa — direto no harness**
 
 ```bash
-ralph-engine-cli run claude   # abre o Claude Code dentro do container
-ralph-engine-cli run zsh      # abre um shell (zsh) dentro do container
+eklus-cli run claude   # abre o Claude Code dentro do container
+eklus-cli run zsh      # abre um shell (zsh) dentro do container
 ```
 
 Ideal para explorar o código, discutir decisões e criar PRDs/ADRs em tempo real.
@@ -127,7 +127,7 @@ Ideal para explorar o código, discutir decisões e criar PRDs/ADRs em tempo rea
 **2. Ralph loop — execução autônoma de PRDs**
 
 ```bash
-ralph-engine-cli run ralph
+eklus-cli run ralph
 ```
 
 Ideal para executar um PRD de ponta a ponta, sem supervisão. O Ralph aplica a
@@ -157,7 +157,7 @@ cada story com Conventional Commits e registra o progresso em `progress.txt`.
 3. Saia da sessão do harness e execute o loop:
 
    ```bash
-   ralph-engine-cli run ralph
+   eklus-cli run ralph
    ```
 
 4. Acompanhe o progresso em outro terminal:
@@ -170,22 +170,22 @@ cada story com Conventional Commits e registra o progresso em `progress.txt`.
 
 | Comando | O que faz |
 | --- | --- |
-| `ralph-engine-cli install` | Cria a instância (compose + `.env` + licença) |
-| `ralph-engine-cli up` | Sobe os 4 serviços |
-| `ralph-engine-cli run ralph` | Executa o loop de desenvolvimento AI-Driven |
-| `ralph-engine-cli onboarding` | Gera e ativa a topologia do projeto |
-| `ralph-engine-cli upgrade` | Atualiza a instância para uma nova versão |
+| `eklus-cli install` | Cria a instância (compose + `.env` + licença) |
+| `eklus-cli up` | Sobe os 4 serviços |
+| `eklus-cli run ralph` | Executa o loop de desenvolvimento AI-Driven |
+| `eklus-cli onboarding` | Gera e ativa a topologia do projeto |
+| `eklus-cli upgrade` | Atualiza a instância para uma nova versão |
 
 ## Licença
 
-O ralph-engine é distribuído sob **licença proprietária** (assinada, offline).
+O eklus é distribuído sob **licença proprietária** (assinada, offline).
 Fale com a Backforend sobre avaliação e licenciamento comercial.
 
 ## Status
 
 > O instalador público está em **implementação ativa** (roadmap R-038). A lógica
 > de download autenticado, verificação de integridade e assinatura está sendo
-> finalizada; os comandos do `ralph-engine-cli` acima são o contrato de uso
+> finalizada; os comandos do `eklus-cli` acima são o contrato de uso
 > estável.
 
 ## Suporte
