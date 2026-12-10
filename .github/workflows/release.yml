@@ -8,10 +8,12 @@ name: release
 
 # ADR-003 (holding): pipeline unificado — um único workflow disparado por push em
 # `master` (release estável) e `dev` (pré-release beta). O semantic-release deriva
-# versão/CHANGELOG/tag/Release dos Conventional Commits. A holding (backforend) não
-# embarca imagens OCI nem binários Go, então este workflow replica apenas o job de
-# versionamento do ralph-engine — os jobs `build-push` (Docker/cosign) e
-# `release-cli` (binários Go) não se aplicam aqui. `feat/*`/`fix/*` não disparam nada.
+# versão/tag/GitHub Release dos Conventional Commits; as notas vivem na GitHub
+# Release (sem CHANGELOG.md trackeado no git — evita conflito entre os canais).
+# A holding (backforend) não embarca imagens OCI nem binários Go, então este
+# workflow replica apenas o job de versionamento do ralph-engine — os jobs
+# `build-push` (Docker/cosign) e `release-cli` (binários Go) não se aplicam aqui.
+# `feat/*`/`fix/*` não disparam nada.
 on:
   push:
     branches:
@@ -43,6 +45,3 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         with:
           semantic_version: 24
-          extra_plugins: |
-            @semantic-release/changelog@6.0.3
-            @semantic-release/git@10.0.1
