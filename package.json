@@ -1,8 +1,8 @@
 {
-  "name": "ralph-engine-installer",
+  "name": "eklus-cli",
   "version": "0.0.0",
   "private": true,
-  "description": "Semantic Release runtime for the ralph-engine-installer distribution pipeline (versioning + changelog only; the product itself is a shell script, not npm).",
+  "description": "Semantic Release runtime for the eklus-cli distribution pipeline (versioning + changelog only; the product itself is a shell script, not npm).",
   "repository": {
     "type": "git",
     "url": "https://github.com/eklus/cli.git"

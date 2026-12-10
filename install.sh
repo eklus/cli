@@ -5,8 +5,8 @@
 # No part of this software may be reproduced, distributed, or transmitted
 # in any form or by any means without express written permission.
 
-# ralph-engine-installer — install.sh
-# Instalador estável do ralph-engine-cli (ADR-026 D1/D2/D4).
+# eklus-cli — install.sh
+# Instalador estável do eklus-cli (ADR-026 D1/D2/D4).
 #
 # Repo PÚBLICO: este script NÃO contém PI. O binário (com o corpus) permanece
 # privado; o download é autenticado por PAT GitHub Releases (ADR-026 D2).
@@ -84,14 +84,14 @@ asset_url() {
 }
 
 main() {
-  local os arch asset json tag tmp
+  local os arch asset json tag tmp asset_dl sums_dl
   os="$(detect_os)"
   arch="$(detect_arch)"
-  asset="ralph-engine-cli-${os}-${arch}"
+  asset="eklus-cli-${os}-${arch}"
 
   # canal -> release (tag) via API. stable usa /releases/latest (exclui pre-release).
   # beta resolve pelo release mais recentemente PUBLICADO (published_at), nunca pela
-  # ordem da API: todos os releases de ralph-engine-releases compartilham o mesmo
+  # ordem da API: todos os releases de eklus/releases compartilham o mesmo
   # created_at (backfill), e o desempate por tag_name é lexicográfico — "beta.99" >
   # "beta.103" (9 > 1). published_at (ISO-8601, largura fixa) ordena cronologicamente
   # de forma correta em qualquer SO. Sem jq (regra local do repo).
@@ -116,10 +116,21 @@ main() {
 
   # download autenticado em repo privado: browser_download_url retorna 404; usar a
   # URL de API do asset + Accept: octet-stream + -L (segue o redirect 302 p/ S3).
+  asset_dl="$(asset_url "${asset}" "$json")"
+  sums_dl="$(asset_url "SHA256SUMS.txt" "$json")"
+  if [ -z "${asset_dl}" ]; then
+    echo "erro: asset '${asset}' não encontrado na release '${tag}'" >&2
+    exit 1
+  fi
+  if [ -z "${sums_dl}" ]; then
+    echo "erro: asset 'SHA256SUMS.txt' não encontrado na release '${tag}'" >&2
+    exit 1
+  fi
+
   curl -fsSL -H "Authorization: Bearer ${TOKEN}" -H "Accept: application/octet-stream" \
-    -o "${tmp}/${asset}" "$(asset_url "${asset}" "$json")"
+    -o "${tmp}/${asset}" "${asset_dl}"
   curl -fsSL -H "Authorization: Bearer ${TOKEN}" -H "Accept: application/octet-stream" \
-    -o "${tmp}/SHA256SUMS.txt" "$(asset_url "SHA256SUMS.txt" "$json")"
+    -o "${tmp}/SHA256SUMS.txt" "${sums_dl}"
 
   # checksum nativo multi-OS (aborta se o digest divergir).
   cd "${tmp}"
@@ -131,8 +142,8 @@ main() {
   fi
 
   mkdir -p "${INSTALL_DIR}"
-  install -m 0755 "${tmp}/${asset}" "${INSTALL_DIR}/${asset}"
-  echo "instalado: ${INSTALL_DIR}/${asset} (canal=${CHANNEL} tag=${tag})"
+  install -m 0755 "${tmp}/${asset}" "${INSTALL_DIR}/eklus-cli"
+  echo "instalado: ${INSTALL_DIR}/eklus-cli (canal=${CHANNEL} tag=${tag})"
 }
 
 main
