@@ -9,7 +9,7 @@ PROPRIETARY AND CONFIDENTIAL.
 **Desenvolvimento de software autônomo, com governança e FinOps embarcadas.**
 
 O **eklus** é o motor de desenvolvimento AI-Driven da Backforend: um agente
-de IA autônomo (**Ralph**) que transforma um PRD em código testado — escrevendo o
+de IA autônomo (**Eklus**) que transforma um PRD em código testado — escrevendo o
 teste antes do código (TDD), aplicando YAGNI e rollback automático — orquestrado
 por uma árvore de skills e um **AI Gateway** que roteia a inferência por custo/QI.
 
@@ -21,7 +21,7 @@ instala no seu host.
 
 ## O que o eklus entrega
 
-- **Agente autônomo (Ralph)** — implementa as stories de um PRD de ponta a ponta:
+- **Agente autônomo (Eklus)** — implementa as stories de um PRD de ponta a ponta:
   escreve o teste (RED), implementa (GREEN), refatora e abre o PR aplicando
   Conventional Commits.
 - **Governança embarcada** — SOLID, YAGNI Gate, Impact Gate, Zero Trust e FinOps
@@ -42,7 +42,7 @@ O motor roda em **4 serviços** Docker orquestrados pelo CLI:
 
 | Serviço | Papel |
 | --- | --- |
-| `app` | Ambiente de desenvolvimento (Claude Code/Aider, Ralph, skills) |
+| `app` | Ambiente de desenvolvimento (Claude Code/Aider, Eklus, skills) |
 | `litellm` | AI Gateway — roteia a inferência aos provedores (porta 4000) |
 | `redis` | Cache e budget/rate-limit do gateway |
 | `db` | PostgreSQL — estado do gateway |
@@ -64,7 +64,7 @@ Instale o `eklus-cli` no seu host executando no terminal:
 
 ```bash
 # 1. Exporte o token de download (fornecido pela Backforend)
-export RALPH_DOWNLOAD_TOKEN="<PAT>"
+export EKLUS_DOWNLOAD_TOKEN="<PAT>"
 
 # 2. Baixe e execute o instalador
 curl -fsSL https://raw.githubusercontent.com/eklus/cli/dev/install.sh | bash
@@ -73,7 +73,7 @@ curl -fsSL https://raw.githubusercontent.com/eklus/cli/dev/install.sh | bash
 - `<PAT>` é o token de download do binário (repo privado
   **`eklus/releases`**), **fornecido pela Backforend** junto com
   a sua `license.lic`.
-- O instalador lê o token da variável de ambiente `RALPH_DOWNLOAD_TOKEN` (ou, se
+- O instalador lê o token da variável de ambiente `EKLUS_DOWNLOAD_TOKEN` (ou, se
   ausente, do stdin) — nunca de argumentos da linha de comando, para não vazar em
   `ps` nem no histórico do shell. No fluxo `curl ... | bash` use a env: o stdin é
   ocupado pelo próprio script.
@@ -103,12 +103,12 @@ eklus-cli onboarding --auto
 # 4. Ativa o ecossistema (valida a topologia)
 eklus-cli onboarding --activate
 
-# 5. Roda o Ralph sobre o seu PRD
-eklus-cli run ralph
+# 5. Roda o Eklus sobre o seu PRD
+eklus-cli run eklus
 ```
 
-> O Ralph trabalha a partir de um PRD (`ia/tasks/prd-<feature>.md`). Escreva o
-> PRD antes de executar `run ralph`; o motor aplica o roteamento de modelos e a
+> O Eklus trabalha a partir de um PRD (`ia/tasks/prd-<feature>.md`). Escreva o
+> PRD antes de executar `run eklus`; o motor aplica o roteamento de modelos e a
 > governança automaticamente.
 
 ## Duas formas de trabalhar
@@ -124,17 +124,17 @@ eklus-cli run zsh      # abre um shell (zsh) dentro do container
 
 Ideal para explorar o código, discutir decisões e criar PRDs/ADRs em tempo real.
 
-**2. Ralph loop — execução autônoma de PRDs**
+**2. Eklus loop — execução autônoma de PRDs**
 
 ```bash
-eklus-cli run ralph
+eklus-cli run eklus
 ```
 
-Ideal para executar um PRD de ponta a ponta, sem supervisão. O Ralph aplica a
+Ideal para executar um PRD de ponta a ponta, sem supervisão. O Eklus aplica a
 governança (TDD, YAGNI, Impact Gate e roteamento de modelos por tier), commita
 cada story com Conventional Commits e registra o progresso em `progress.txt`.
 
-### Como usar o Ralph loop
+### Como usar o Eklus loop
 
 1. Na sessão interativa, crie a PRD:
 
@@ -151,13 +151,13 @@ cada story com Conventional Commits e registra o progresso em `progress.txt`.
 2. Prepare a PRD para execução:
 
    ```
-   /ralph prepare a prd XPTO para execução
+   /eklus prepare a prd XPTO para execução
    ```
 
 3. Saia da sessão do harness e execute o loop:
 
    ```bash
-   eklus-cli run ralph
+   eklus-cli run eklus
    ```
 
 4. Acompanhe o progresso em outro terminal:
@@ -172,7 +172,7 @@ cada story com Conventional Commits e registra o progresso em `progress.txt`.
 | --- | --- |
 | `eklus-cli install` | Cria a instância (compose + `.env` + licença) |
 | `eklus-cli up` | Sobe os 4 serviços |
-| `eklus-cli run ralph` | Executa o loop de desenvolvimento AI-Driven |
+| `eklus-cli run eklus` | Executa o loop de desenvolvimento AI-Driven |
 | `eklus-cli onboarding` | Gera e ativa a topologia do projeto |
 | `eklus-cli upgrade` | Atualiza a instância para uma nova versão |
 

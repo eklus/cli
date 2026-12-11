@@ -18,14 +18,14 @@ CHANNEL="beta"                      # --stable opta por master (latest)
 INSTALL_DIR="${HOME}/.local/bin"
 REPO="eklus/releases"
 API="https://api.github.com/repos/${REPO}"
-TOKEN="${RALPH_DOWNLOAD_TOKEN:-}"   # PAT GitHub Releases (repo privado)
+TOKEN="${EKLUS_DOWNLOAD_TOKEN:-}"   # PAT GitHub Releases (repo privado)
 
 usage() {
   cat <<'EOF'
 Uso: install.sh [opções]
 
 O token de download (PAT fine-grained, repo privado eklus/releases)
-é lido da env RALPH_DOWNLOAD_TOKEN ou, se ausente, do stdin — nunca do argv
+é lido da env EKLUS_DOWNLOAD_TOKEN ou, se ausente, do stdin — nunca do argv
 (evita vazar em ps/history).
 
 Opções:
@@ -51,7 +51,7 @@ if [ -z "${TOKEN:-}" ]; then
   IFS= read -r TOKEN || true
 fi
 if [ -z "${TOKEN:-}" ]; then
-  echo "erro: token de download ausente (exporte RALPH_DOWNLOAD_TOKEN ou passe via stdin)" >&2
+  echo "erro: token de download ausente (exporte EKLUS_DOWNLOAD_TOKEN ou passe via stdin)" >&2
   exit 2
 fi
 
@@ -84,7 +84,7 @@ asset_url() {
 }
 
 main() {
-  local os arch asset json tag tmp asset_dl sums_dl
+  local os arch asset json tag asset_dl sums_dl
   os="$(detect_os)"
   arch="$(detect_arch)"
   asset="eklus-cli-${os}-${arch}"
